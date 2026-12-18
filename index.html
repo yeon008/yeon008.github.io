@@ -112,7 +112,7 @@
           <button type="button" class="chip" data-filter="art" aria-pressed="false">Minhwa &amp; Art</button>
           <button type="button" class="chip" data-filter="resume" aria-pressed="false">Resume</button>
         </div>
-        <span class="filter-count" id="filterCount" aria-live="polite">34 works</span>
+        <span class="filter-count" id="filterCount" aria-live="polite">40 works</span>
       </div>
     </div>
 
@@ -127,6 +127,24 @@
             그리고 <span class="nb">(주)코스모스튜디오</span>에서 작업한 3D 웹툰 소재 스케치까지 — 웹툰 제작 전반의 작업물입니다.
           </p>
         </header>
+
+        <div class="career-card" role="group" aria-label="웹툰 PD · 작가 실무 요약">
+          <p class="career-card-label">실무 요약</p>
+          <ul class="career-list">
+            <li>
+              <span class="career-key">웹툰 PD · 콘티</span>
+              <span class="career-val"><strong>(주)도넛피치</strong> — 웹툰 PD 8개월 · 로판 웹툰 콘티 프리랜서 2년</span>
+            </li>
+            <li>
+              <span class="career-key">작화 계약</span>
+              <span class="career-val"><strong>메타툰</strong> — 《불청객의 사정》 5화 작화 계약 (2026.12)</span>
+            </li>
+            <li>
+              <span class="career-key">출판 · 유통</span>
+              <span class="career-val"><strong>오드캣미디어</strong> — 단행본 출간 계약 및 유통 (《베란다 습관》 · 《도화를 탐하다》 · 《불청객의 사정》 등 · 리디 · 교보eBook)</span>
+            </li>
+          </ul>
+        </div>
 
         <div class="group-head">
           <h3>웹툰 · 콘티 · PD</h3>
@@ -143,6 +161,9 @@
               <span class="k">웹툰 콘티</span>
               <h3>《후회는 필요 없습니다》</h3>
               <p>로맨스판타지 웹툰의 콘티입니다. 글 콘티를 시각적인 장면으로 재구성하고, 캐릭터의 감정 흐름과 장면의 목적을 고려해 컷의 크기, 시선의 이동, 장면 전환과 호흡을 설계했습니다.</p>
+              <div class="tile-actions">
+                <button type="button" class="btn btn-sm btn-solid" id="openConti" aria-haspopup="dialog" aria-controls="contiViewer">콘티 전체 보기 (세로 스크롤)</button>
+              </div>
             </figcaption>
           </figure>
 
@@ -164,117 +185,121 @@
           <p class="group-meta">2025.07 – 2025.10 · 주얼리 컨셉 스케치 10장</p>
         </div>
 
-        <div class="masonry c2">
-          <figure class="tile">
-            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 01 비비안 웨스트우드 컨셉 착용 예시">
-              <img src="assets/sketch/jewelry-01.jpg" width="1400" height="1346" loading="lazy" decoding="async" alt="소재 스케치 01 — 비비안 웨스트우드 컨셉 주얼리의 착용 예시 일러스트">
-              <span class="zoom" aria-hidden="true">⤢ 확대</span>
-            </button>
-            <figcaption class="tile-cap">
-              <span class="k">소재 스케치 01</span>
-              <h3>비비안 웨스트우드 컨셉 · 착용 예시</h3>
-              <p>3D 웹툰 소재로 쓸 주얼리 컨셉 시트입니다. 착용했을 때의 위치와 비율을 살펴볼 수 있도록 인물 위에 착용 예시를 정리했습니다.</p>
-            </figcaption>
-          </figure>
-          <figure class="tile col-start">
-            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 02 미우미우 컨셉 귀걸이">
-              <img src="assets/sketch/jewelry-02.jpg" width="1400" height="761" loading="lazy" decoding="async" alt="소재 스케치 02 — 미우미우 컨셉 귀걸이의 정면·측면·후면 도식과 디테일 시트">
-              <span class="zoom" aria-hidden="true">⤢ 확대</span>
-            </button>
-            <figcaption class="tile-cap">
-              <span class="k">소재 스케치 02</span>
-              <h3>미우미우 컨셉 · 귀걸이</h3>
-              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
-            </figcaption>
-          </figure>
-          <figure class="tile">
-            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 03 미우미우 컨셉 목걸이">
-              <img src="assets/sketch/jewelry-03.jpg" width="1400" height="908" loading="lazy" decoding="async" alt="소재 스케치 03 — 미우미우 컨셉 목걸이의 구조와 디테일 시트">
-              <span class="zoom" aria-hidden="true">⤢ 확대</span>
-            </button>
-            <figcaption class="tile-cap">
-              <span class="k">소재 스케치 03</span>
-              <h3>미우미우 컨셉 · 목걸이</h3>
-              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
-            </figcaption>
-          </figure>
-          <figure class="tile">
-            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 04 미우미우 컨셉 반지">
-              <img src="assets/sketch/jewelry-04.jpg" width="1400" height="990" loading="lazy" decoding="async" alt="소재 스케치 04 — 미우미우 컨셉 반지의 정면·측면·반측면 도식과 디테일 시트">
-              <span class="zoom" aria-hidden="true">⤢ 확대</span>
-            </button>
-            <figcaption class="tile-cap">
-              <span class="k">소재 스케치 04</span>
-              <h3>미우미우 컨셉 · 반지</h3>
-              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
-            </figcaption>
-          </figure>
-          <figure class="tile">
-            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 05 미우미우 컨셉 팔찌">
-              <img src="assets/sketch/jewelry-05.jpg" width="1400" height="895" loading="lazy" decoding="async" alt="소재 스케치 05 — 미우미우 컨셉 팔찌의 전체 이미지와 구조 도식 시트">
-              <span class="zoom" aria-hidden="true">⤢ 확대</span>
-            </button>
-            <figcaption class="tile-cap">
-              <span class="k">소재 스케치 05</span>
-              <h3>미우미우 컨셉 · 팔찌</h3>
-              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
-            </figcaption>
-          </figure>
-          <figure class="tile">
-            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 06 비비안 웨스트우드 컨셉 귀걸이">
-              <img src="assets/sketch/jewelry-06.jpg" width="1400" height="761" loading="lazy" decoding="async" alt="소재 스케치 06 — 비비안 웨스트우드 컨셉 귀걸이의 구조 도식과 디테일 시트">
-              <span class="zoom" aria-hidden="true">⤢ 확대</span>
-            </button>
-            <figcaption class="tile-cap">
-              <span class="k">소재 스케치 06</span>
-              <h3>비비안 웨스트우드 컨셉 · 귀걸이</h3>
-              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
-            </figcaption>
-          </figure>
-          <figure class="tile">
-            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 07 비비안 웨스트우드 컨셉 목걸이">
-              <img src="assets/sketch/jewelry-07.jpg" width="1400" height="762" loading="lazy" decoding="async" alt="소재 스케치 07 — 비비안 웨스트우드 컨셉 목걸이의 구조 도식과 디테일 시트">
-              <span class="zoom" aria-hidden="true">⤢ 확대</span>
-            </button>
-            <figcaption class="tile-cap">
-              <span class="k">소재 스케치 07</span>
-              <h3>비비안 웨스트우드 컨셉 · 목걸이</h3>
-              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
-            </figcaption>
-          </figure>
-          <figure class="tile">
-            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 08 비비안 웨스트우드 컨셉 반지">
-              <img src="assets/sketch/jewelry-08.jpg" width="1400" height="768" loading="lazy" decoding="async" alt="소재 스케치 08 — 비비안 웨스트우드 컨셉 반지의 구조 도식과 디테일 시트">
-              <span class="zoom" aria-hidden="true">⤢ 확대</span>
-            </button>
-            <figcaption class="tile-cap">
-              <span class="k">소재 스케치 08</span>
-              <h3>비비안 웨스트우드 컨셉 · 반지</h3>
-              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
-            </figcaption>
-          </figure>
-          <figure class="tile">
-            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 09 비비안 웨스트우드 컨셉 팔찌">
-              <img src="assets/sketch/jewelry-09.jpg" width="1400" height="757" loading="lazy" decoding="async" alt="소재 스케치 09 — 비비안 웨스트우드 컨셉 팔찌의 구조 도식과 디테일 시트">
-              <span class="zoom" aria-hidden="true">⤢ 확대</span>
-            </button>
-            <figcaption class="tile-cap">
-              <span class="k">소재 스케치 09</span>
-              <h3>비비안 웨스트우드 컨셉 · 팔찌</h3>
-              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
-            </figcaption>
-          </figure>
-          <figure class="tile">
+        <div class="subgroups">
+        <section class="subgroup" aria-labelledby="sg-miu">
+          <div class="subgroup-head">
+            <h4 class="subgroup-title" id="sg-miu">미우미우 컨셉 <span>5장 · 착용 예시 · 귀걸이 · 목걸이 · 반지 · 팔찌</span></h4>
+          </div>
+          <div class="mini-grid">
+          <figure class="tile mini-tile">
             <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 10 미우미우 컨셉 착용 예시">
               <img src="assets/sketch/jewelry-10.jpg" width="1400" height="1346" loading="lazy" decoding="async" alt="소재 스케치 10 — 미우미우 컨셉 귀걸이·목걸이·반지·팔찌를 착용한 마네킹 예시와 아이템 도식">
-              <span class="zoom" aria-hidden="true">⤢ 확대</span>
             </button>
             <figcaption class="tile-cap">
-              <span class="k">소재 스케치 10</span>
-              <h3>미우미우 컨셉 · 착용 예시</h3>
+              <span class="k">소재 스케치 10 · 미우미우 컨셉</span>
+              <h3>착용 예시</h3>
               <p>미우미우 컨셉으로 정리한 귀걸이·목걸이·반지·팔찌를 마네킹에 착용시켜 위치와 비율을 확인한 예시입니다.</p>
             </figcaption>
           </figure>
+          <figure class="tile mini-tile">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 02 미우미우 컨셉 귀걸이">
+              <img src="assets/sketch/jewelry-02.jpg" width="1400" height="761" loading="lazy" decoding="async" alt="소재 스케치 02 — 미우미우 컨셉 귀걸이의 정면·측면·후면 도식과 디테일 시트">
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">소재 스케치 02 · 미우미우 컨셉</span>
+              <h3>귀걸이</h3>
+              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile mini-tile">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 03 미우미우 컨셉 목걸이">
+              <img src="assets/sketch/jewelry-03.jpg" width="1400" height="908" loading="lazy" decoding="async" alt="소재 스케치 03 — 미우미우 컨셉 목걸이의 구조와 디테일 시트">
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">소재 스케치 03 · 미우미우 컨셉</span>
+              <h3>목걸이</h3>
+              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile mini-tile">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 04 미우미우 컨셉 반지">
+              <img src="assets/sketch/jewelry-04.jpg" width="1400" height="990" loading="lazy" decoding="async" alt="소재 스케치 04 — 미우미우 컨셉 반지의 정면·측면·반측면 도식과 디테일 시트">
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">소재 스케치 04 · 미우미우 컨셉</span>
+              <h3>반지</h3>
+              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile mini-tile">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 05 미우미우 컨셉 팔찌">
+              <img src="assets/sketch/jewelry-05.jpg" width="1400" height="895" loading="lazy" decoding="async" alt="소재 스케치 05 — 미우미우 컨셉 팔찌의 전체 이미지와 구조 도식 시트">
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">소재 스케치 05 · 미우미우 컨셉</span>
+              <h3>팔찌</h3>
+              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
+            </figcaption>
+          </figure>
+          </div>
+        </section>
+        <section class="subgroup" aria-labelledby="sg-viv">
+          <div class="subgroup-head">
+            <h4 class="subgroup-title" id="sg-viv">비비안 웨스트우드 컨셉 <span>5장 · 착용 예시 · 귀걸이 · 목걸이 · 반지 · 팔찌</span></h4>
+          </div>
+          <div class="mini-grid">
+          <figure class="tile mini-tile">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 01 비비안 웨스트우드 컨셉 착용 예시">
+              <img src="assets/sketch/jewelry-01.jpg" width="1400" height="1346" loading="lazy" decoding="async" alt="소재 스케치 01 — 비비안 웨스트우드 컨셉 주얼리의 착용 예시 일러스트">
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">소재 스케치 01 · 비비안 웨스트우드 컨셉</span>
+              <h3>착용 예시</h3>
+              <p>3D 웹툰 소재로 쓸 주얼리 컨셉 시트입니다. 착용했을 때의 위치와 비율을 살펴볼 수 있도록 인물 위에 착용 예시를 정리했습니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile mini-tile">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 06 비비안 웨스트우드 컨셉 귀걸이">
+              <img src="assets/sketch/jewelry-06.jpg" width="1400" height="761" loading="lazy" decoding="async" alt="소재 스케치 06 — 비비안 웨스트우드 컨셉 귀걸이의 구조 도식과 디테일 시트">
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">소재 스케치 06 · 비비안 웨스트우드 컨셉</span>
+              <h3>귀걸이</h3>
+              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile mini-tile">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 07 비비안 웨스트우드 컨셉 목걸이">
+              <img src="assets/sketch/jewelry-07.jpg" width="1400" height="762" loading="lazy" decoding="async" alt="소재 스케치 07 — 비비안 웨스트우드 컨셉 목걸이의 구조 도식과 디테일 시트">
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">소재 스케치 07 · 비비안 웨스트우드 컨셉</span>
+              <h3>목걸이</h3>
+              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile mini-tile">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 08 비비안 웨스트우드 컨셉 반지">
+              <img src="assets/sketch/jewelry-08.jpg" width="1400" height="768" loading="lazy" decoding="async" alt="소재 스케치 08 — 비비안 웨스트우드 컨셉 반지의 구조 도식과 디테일 시트">
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">소재 스케치 08 · 비비안 웨스트우드 컨셉</span>
+              <h3>반지</h3>
+              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile mini-tile">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 소재 스케치 09 비비안 웨스트우드 컨셉 팔찌">
+              <img src="assets/sketch/jewelry-09.jpg" width="1400" height="757" loading="lazy" decoding="async" alt="소재 스케치 09 — 비비안 웨스트우드 컨셉 팔찌의 구조 도식과 디테일 시트">
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">소재 스케치 09 · 비비안 웨스트우드 컨셉</span>
+              <h3>팔찌</h3>
+              <p>정면·측면·후면 도식과 디테일, 참고 자료를 함께 정리한 주얼리 컨셉 제작 시트입니다.</p>
+            </figcaption>
+          </figure>
+          </div>
+        </section>
         </div>
 
         <div class="archive">
@@ -298,6 +323,13 @@
             유튜브 두 채널의 플레이리스트와 썸네일을 만들고 있습니다.
           </p>
         </header>
+
+        <p class="metric-line" aria-label="크랙 · 유튜브 실제 확인 지표">
+          <span class="metric-tag">확인 지표</span>
+          <span class="metric-group"><strong>크랙 캐릭터챗 대화수</strong> 레이야 5.9K · 하루야 1.6K · 「직원은 판매하지 않습니다」 3.9K · 「S급 실험체의 유일한 주인이 되었다」 2K</span>
+          <span class="metric-group"><strong>유튜브</strong> @yeon008yeon 구독자 469명 · 유효 시청시간 513시간 / @museroom00 구독자 14명 · 누적 조회 2,225회</span>
+          <span class="metric-date">2026-11~12 스튜디오 · 작품 화면 확인값</span>
+        </p>
 
         <div class="group-head">
           <h3>크랙(wrtn.ai) — 캐릭터챗 · 스토리챗</h3>
@@ -408,6 +440,88 @@
               <a class="btn btn-sm" href="https://www.youtube.com/@museroom00" target="_blank" rel="noopener noreferrer">채널 보기 ↗</a>
             </div>
           </article>
+        </div>
+
+        <div class="group-head">
+          <h3>미리캔버스 디자인허브 — 기여 에셋</h3>
+          <p class="group-meta">다꾸 · 카드뉴스 소품 PNG · 페이퍼 배경 6점</p>
+        </div>
+        <p class="group-desc">
+          미리캔버스 디자인허브에 기여자로 등록해 상업용으로 배포하는 리소스입니다.
+          색연필 화풍의 손그림 다꾸 소품과 페이퍼 배경을 만들어 업로드했습니다.
+        </p>
+        <p class="ai-mark">
+          <span class="ai-mark-badge">AI로 제작</span>
+          <span>생성형 이미지 AI로 제작한 <strong>상업용 디자인허브 기여 에셋</strong>입니다. 디자인허브 업로드 시에도 '생성형 AI' 항목을 체크해 등록합니다.</span>
+        </p>
+
+        <div class="dh-grid">
+          <figure class="tile dh-tile dh-tile-png">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 손그림 구름 말풍선 (AI로 제작)">
+              <img src="assets/designhub/dh-cloud-bubble.png" width="900" height="791" loading="lazy" decoding="async" alt="AI로 제작한 손그림 구름 말풍선 다꾸 PNG 요소">
+              <span class="zoom" aria-hidden="true">⤢ 확대</span>
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">AI로 제작 · PNG 요소</span>
+              <h3>손그림 구름 말풍선</h3>
+              <p>색연필 화풍의 손그림 구름 말풍선 PNG 요소입니다. 크림빛 채움과 갈색 외곽선으로 메모·카드뉴스에 얹어 쓰기 좋습니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile dh-tile dh-tile-png">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 손그림 핑크 리본 배너 (AI로 제작)">
+              <img src="assets/designhub/dh-ribbon-banner.png" width="900" height="355" loading="lazy" decoding="async" alt="AI로 제작한 손그림 핑크 리본 배너 다꾸 PNG 요소">
+              <span class="zoom" aria-hidden="true">⤢ 확대</span>
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">AI로 제작 · PNG 요소</span>
+              <h3>손그림 핑크 리본 배너</h3>
+              <p>분홍빛 색연필 손그림 리본 배너 PNG 요소입니다. 제목·문구를 넣는 카드뉴스 헤더로 쓰도록 안쪽을 비워 둔 형태입니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile dh-tile dh-tile-png">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 손그림 폴라로이드 프레임 (AI로 제작)">
+              <img src="assets/designhub/dh-polaroid-frame.png" width="806" height="900" loading="lazy" decoding="async" alt="AI로 제작한 손그림 폴라로이드 사진 프레임 PNG 요소">
+              <span class="zoom" aria-hidden="true">⤢ 확대</span>
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">AI로 제작 · PNG 요소</span>
+              <h3>손그림 폴라로이드 프레임</h3>
+              <p>손그림 질감의 폴라로이드 사진 프레임 PNG 요소입니다. 중앙 창이 뚫려 있어 사진이나 그림을 끼워 넣을 수 있습니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile dh-tile dh-tile-png">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 손그림 코코아 머그 스티커 (AI로 제작)">
+              <img src="assets/designhub/dh-cocoa-mug.png" width="900" height="825" loading="lazy" decoding="async" alt="AI로 제작한 손그림 코코아 머그 스티커 PNG 요소">
+              <span class="zoom" aria-hidden="true">⤢ 확대</span>
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">AI로 제작 · PNG 요소</span>
+              <h3>손그림 코코아 머그 스티커</h3>
+              <p>마시멜로를 띄운 코코아 머그 스티커 PNG 요소입니다. 손잡이 안쪽까지 투명 처리한 다꾸·겨울 카드용 소품입니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile dh-tile">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 크림 모눈 노트 종이 (AI로 제작)">
+              <img src="assets/designhub/dh-note-grid.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="AI로 제작한 크림 모눈 노트 종이 배경">
+              <span class="zoom" aria-hidden="true">⤢ 확대</span>
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">AI로 제작 · 배경</span>
+              <h3>크림 모눈 노트 종이</h3>
+              <p>크림빛 모눈 노트 종이 배경입니다. 2600×2600px 원본을 웹용으로 줄였으며 다꾸·계획표·카드뉴스 바탕으로 씁니다.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile dh-tile">
+            <button type="button" class="tile-media" aria-label="크게 보기 — 아이스 블루 수채화 배경 (AI로 제작)">
+              <img src="assets/designhub/dh-watercolor-blue.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="AI로 제작한 아이스 블루 수채화 배경">
+              <span class="zoom" aria-hidden="true">⤢ 확대</span>
+            </button>
+            <figcaption class="tile-cap">
+              <span class="k">AI로 제작 · 배경</span>
+              <h3>아이스 블루 수채화 배경</h3>
+              <p>옅은 하늘빛 수채화 번짐 배경입니다. 2600×2600px 원본을 웹용으로 줄였으며 다꾸·카드뉴스 바탕으로 씁니다.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -812,6 +926,55 @@
     <p class="lb-k" id="lbK"></p>
     <h3 id="lbT"></h3>
     <p class="lb-d" id="lbD"></p>
+  </div>
+</div>
+
+<!-- ================= CONTI VERTICAL SCROLL VIEWER ================= -->
+<div class="cv" id="contiViewer" role="dialog" aria-modal="true" aria-label="《후회는 필요 없습니다》 콘티 전체 보기 — 세로 스크롤" hidden>
+  <div class="cv-bar">
+    <div class="cv-head">
+      <span class="cv-k">웹툰 콘티 · 세로 스크롤</span>
+      <strong class="cv-t">《후회는 필요 없습니다》 8화 콘티</strong>
+    </div>
+    <span class="cv-count" id="cvCount" aria-live="polite">1 / 26</span>
+    <div class="cv-tools">
+      <button type="button" class="cv-btn" id="cvZoom" aria-pressed="false" title="원본 크기로 보기">확대</button>
+      <button type="button" class="cv-btn" id="cvTop" title="맨 위로">맨 위 ↑</button>
+      <button type="button" class="cv-btn cv-close" id="cvClose" aria-label="닫기">CLOSE ✕</button>
+    </div>
+  </div>
+  <div class="cv-scroll" id="cvScroll" tabindex="0">
+    <div class="cv-pages" id="cvPages">
+      
+      <img src="assets/conti/page_01.jpg" alt="《후회는 필요 없습니다》 8화 콘티 1쪽" width="1000" height="13801" loading="eager" decoding="async">
+      <img src="assets/conti/page_02.jpg" alt="《후회는 필요 없습니다》 8화 콘티 2쪽" width="1000" height="14334" loading="lazy" decoding="async">
+      <img src="assets/conti/page_03.jpg" alt="《후회는 필요 없습니다》 8화 콘티 3쪽" width="1000" height="14911" loading="lazy" decoding="async">
+      <img src="assets/conti/page_04.jpg" alt="《후회는 필요 없습니다》 8화 콘티 4쪽" width="1000" height="15339" loading="lazy" decoding="async">
+      <img src="assets/conti/page_05.jpg" alt="《후회는 필요 없습니다》 8화 콘티 5쪽" width="1000" height="15769" loading="lazy" decoding="async">
+      <img src="assets/conti/page_06.jpg" alt="《후회는 필요 없습니다》 8화 콘티 6쪽" width="1000" height="18411" loading="lazy" decoding="async">
+      <img src="assets/conti/page_07.jpg" alt="《후회는 필요 없습니다》 8화 콘티 7쪽" width="1000" height="13919" loading="lazy" decoding="async">
+      <img src="assets/conti/page_08.jpg" alt="《후회는 필요 없습니다》 8화 콘티 8쪽" width="1000" height="10624" loading="lazy" decoding="async">
+      <img src="assets/conti/page_09.jpg" alt="《후회는 필요 없습니다》 8화 콘티 9쪽" width="1000" height="13333" loading="lazy" decoding="async">
+      <img src="assets/conti/page_10.jpg" alt="《후회는 필요 없습니다》 8화 콘티 10쪽" width="1000" height="15093" loading="lazy" decoding="async">
+      <img src="assets/conti/page_11.jpg" alt="《후회는 필요 없습니다》 8화 콘티 11쪽" width="1000" height="15400" loading="lazy" decoding="async">
+      <img src="assets/conti/page_12.jpg" alt="《후회는 필요 없습니다》 8화 콘티 12쪽" width="1000" height="17302" loading="lazy" decoding="async">
+      <img src="assets/conti/page_13.jpg" alt="《후회는 필요 없습니다》 8화 콘티 13쪽" width="1000" height="14400" loading="lazy" decoding="async">
+      <img src="assets/conti/page_14.jpg" alt="《후회는 필요 없습니다》 8화 콘티 14쪽" width="1000" height="14237" loading="lazy" decoding="async">
+      <img src="assets/conti/page_15.jpg" alt="《후회는 필요 없습니다》 8화 콘티 15쪽" width="1000" height="15509" loading="lazy" decoding="async">
+      <img src="assets/conti/page_16.jpg" alt="《후회는 필요 없습니다》 8화 콘티 16쪽" width="1000" height="16690" loading="lazy" decoding="async">
+      <img src="assets/conti/page_17.jpg" alt="《후회는 필요 없습니다》 8화 콘티 17쪽" width="1000" height="13333" loading="lazy" decoding="async">
+      <img src="assets/conti/page_18.jpg" alt="《후회는 필요 없습니다》 8화 콘티 18쪽" width="1000" height="13333" loading="lazy" decoding="async">
+      <img src="assets/conti/page_19.jpg" alt="《후회는 필요 없습니다》 8화 콘티 19쪽" width="1000" height="10856" loading="lazy" decoding="async">
+      <img src="assets/conti/page_20.jpg" alt="《후회는 필요 없습니다》 8화 콘티 20쪽" width="1000" height="14618" loading="lazy" decoding="async">
+      <img src="assets/conti/page_21.jpg" alt="《후회는 필요 없습니다》 8화 콘티 21쪽" width="1000" height="13333" loading="lazy" decoding="async">
+      <img src="assets/conti/page_22.jpg" alt="《후회는 필요 없습니다》 8화 콘티 22쪽" width="1000" height="13333" loading="lazy" decoding="async">
+      <img src="assets/conti/page_23.jpg" alt="《후회는 필요 없습니다》 8화 콘티 23쪽" width="1000" height="16955" loading="lazy" decoding="async">
+      <img src="assets/conti/page_24.jpg" alt="《후회는 필요 없습니다》 8화 콘티 24쪽" width="1000" height="18987" loading="lazy" decoding="async">
+      <img src="assets/conti/page_25.jpg" alt="《후회는 필요 없습니다》 8화 콘티 25쪽" width="1000" height="13460" loading="lazy" decoding="async">
+      <img src="assets/conti/page_26.jpg" alt="《후회는 필요 없습니다》 8화 콘티 26쪽" width="1000" height="19885" loading="lazy" decoding="async">
+    
+    </div>
+    <p class="cv-end" aria-hidden="true">— 《후회는 필요 없습니다》 8화 콘티 끝 · 26쪽 —</p>
   </div>
 </div>
 

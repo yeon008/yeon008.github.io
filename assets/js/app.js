@@ -237,6 +237,100 @@
     }
   }, { passive: true });
 
+  /* ------------------------------------------------------------------
+     Conti vertical scroll viewer (webtoon-style continuous scroll)
+  ------------------------------------------------------------------ */
+  var cv = document.getElementById('contiViewer');
+  var cvScroll = document.getElementById('cvScroll');
+  var cvPages = document.getElementById('cvPages');
+  var cvClose = document.getElementById('cvClose');
+  var cvZoom = document.getElementById('cvZoom');
+  var cvTop = document.getElementById('cvTop');
+  var cvCount = document.getElementById('cvCount');
+  var openContiBtn = document.getElementById('openConti');
+  var cvImgs = cv ? Array.prototype.slice.call(cvPages.querySelectorAll('img')) : [];
+  var cvLastFocus = null;
+  var cvTick = false;
+
+  function cvPageIndex() {
+    if (!cvImgs.length) return 0;
+    var line = cvScroll.getBoundingClientRect().top + cvScroll.clientHeight * 0.35;
+    var idx = 0;
+    for (var i = 0; i < cvImgs.length; i++) {
+      if (cvImgs[i].getBoundingClientRect().top <= line) idx = i;
+      else break;
+    }
+    return idx;
+  }
+
+  function updateCvCount() {
+    if (!cvCount) return;
+    if (!cvImgs.length) { cvCount.textContent = '0 / 0'; return; }
+    cvCount.textContent = (cvPageIndex() + 1) + ' / ' + cvImgs.length;
+  }
+
+  function openConti() {
+    if (!cv) return;
+    cvLastFocus = document.activeElement;
+    cv.classList.remove('cv-zoom');
+    if (cvZoom) {
+      cvZoom.setAttribute('aria-pressed', 'false');
+      cvZoom.textContent = '확대';
+    }
+    cv.hidden = false;
+    document.body.classList.add('cv-open');
+    cvScroll.scrollTop = 0;
+    cvScroll.scrollLeft = 0;
+    updateCvCount();
+    try { cvClose.focus({ preventScroll: true }); } catch (e) { cvClose.focus(); }
+  }
+
+  function closeConti() {
+    if (!cv || cv.hidden) return;
+    cv.hidden = true;
+    document.body.classList.remove('cv-open');
+    cv.classList.remove('cv-zoom');
+    if (cvZoom) {
+      cvZoom.setAttribute('aria-pressed', 'false');
+      cvZoom.textContent = '확대';
+    }
+    if (cvLastFocus && typeof cvLastFocus.focus === 'function') {
+      try { cvLastFocus.focus({ preventScroll: true }); } catch (e) { cvLastFocus.focus(); }
+    }
+  }
+
+  function toggleCvZoom() {
+    if (!cv) return;
+    var on = cv.classList.toggle('cv-zoom');
+    cvZoom.setAttribute('aria-pressed', on ? 'true' : 'false');
+    cvZoom.textContent = on ? '맞춤' : '확대';
+    cvScroll.scrollLeft = 0;
+    updateCvCount();
+  }
+
+  if (cv) {
+    if (openContiBtn) openContiBtn.addEventListener('click', openConti);
+    cvClose.addEventListener('click', closeConti);
+    if (cvZoom) cvZoom.addEventListener('click', toggleCvZoom);
+    if (cvTop) cvTop.addEventListener('click', function () {
+      cvScroll.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    cvScroll.addEventListener('scroll', function () {
+      if (cvTick) return;
+      cvTick = true;
+      window.requestAnimationFrame(function () {
+        cvTick = false;
+        updateCvCount();
+      });
+    }, { passive: true });
+    window.addEventListener('resize', updateCvCount);
+
+    document.addEventListener('keydown', function (event) {
+      if (cv.hidden) return;
+      if (event.key === 'Escape') { event.preventDefault(); closeConti(); }
+    });
+  }
+
   /* Expose minimal hooks for inspection (harmless in production) */
   window.__portfolio = {
     applyFilter: applyFilter,
@@ -245,6 +339,8 @@
       if (tiles[i]) openLightbox(tiles[i]);
     },
     closeLightbox: closeLightbox,
+    openConti: openConti,
+    closeConti: closeConti,
     currentFilter: function () { return currentFilter; }
   };
 })();

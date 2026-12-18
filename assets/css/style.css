@@ -568,6 +568,243 @@ button { font-family: inherit; }
   .masonry .col-start { break-before: column; }
 }
 
+/* ==========================================================================
+   Cosmos Studio — compact subgroups (미우미우 / 비비안 웨스트우드)
+   ========================================================================== */
+
+.subgroups {
+  display: grid;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.subgroup {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background: var(--bg-soft);
+}
+
+.subgroup-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 14px;
+}
+
+.subgroup-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 17.5px;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.subgroup-title span {
+  margin-left: 8px;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mini-tile .tile-media {
+  aspect-ratio: 1 / 1;
+  background: var(--bg-warm);
+}
+.mini-tile .tile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.mini-tile .zoom { display: none; }
+.mini-tile .tile-cap { padding-top: 7px; }
+.mini-tile .tile-cap .k,
+.mini-tile .tile-cap p { display: none; }
+.mini-tile .tile-cap h3 {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.tile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ==========================================================================
+   01 Webtoon — career summary card (실무 요약)
+   ========================================================================== */
+
+.career-card {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 6px 22px;
+  margin-top: 26px;
+  padding: 18px 22px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+  background: var(--bg-soft);
+}
+.career-card-label {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.career-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+.career-list li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 4px 14px;
+  align-items: baseline;
+  font-size: 14.5px;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  word-break: keep-all;
+}
+.career-key {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.career-val { color: var(--ink-3); }
+.career-val strong { color: var(--ink); font-weight: 700; }
+
+/* ==========================================================================
+   02 AI Content — verified metrics line
+   ========================================================================== */
+
+.metric-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 22px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 3px;
+  background: var(--bg-soft);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-3);
+  word-break: keep-all;
+}
+.metric-tag {
+  flex: none;
+  padding: 2px 9px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.metric-group strong { color: var(--ink); font-weight: 700; margin-right: 2px; }
+.metric-date {
+  width: 100%;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   02 AI Content — DesignHub contributed assets (AI로 제작)
+   ========================================================================== */
+
+.ai-mark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-3);
+  word-break: keep-all;
+}
+.ai-mark strong { color: var(--ink); font-weight: 700; }
+.ai-mark-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: #fbf6ec;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.dh-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.dh-tile .tile-media {
+  aspect-ratio: 1 / 1;
+  background: #f2efe8;
+}
+.dh-tile .tile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dh-tile.dh-tile-png .tile-media img {
+  object-fit: contain;
+  padding: 9px;
+}
+.dh-tile .zoom { display: none; }
+.dh-tile .tile-cap { padding-top: 7px; }
+.dh-tile .tile-cap .k {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.dh-tile .tile-cap h3 {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+.dh-tile .tile-cap p { display: none; }
+
 .grid {
   display: grid;
   gap: 42px 26px;
@@ -1091,6 +1328,137 @@ button { font-family: inherit; }
 }
 
 /* ==========================================================================
+   Conti vertical scroll viewer (webtoon-style continuous scroll)
+   ========================================================================== */
+
+body.cv-open { overflow: hidden; }
+
+.cv {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  background: #101010;
+  color: #fff;
+}
+
+.cv-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  min-height: 54px;
+  padding: 9px clamp(12px, 3vw, 24px);
+  background: rgba(16, 16, 16, 0.97);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.cv-head {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-right: auto;
+}
+.cv-k {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: #a9a9a9;
+  line-height: 1.3;
+}
+.cv-t {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cv-count {
+  flex: none;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #cfcfcf;
+  font-variant-numeric: tabular-nums;
+}
+.cv-tools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cv-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  background: none;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.cv-btn:hover,
+.cv-btn[aria-pressed="true"] { background: #fff; color: #111; }
+.cv-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cv-close { letter-spacing: 0.12em; }
+
+.cv-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background: #101010;
+}
+.cv-scroll:focus-visible { outline: none; }
+
+.cv-pages {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  font-size: 0;
+  line-height: 0;
+  background: #fff;
+}
+.cv-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  vertical-align: top;
+}
+
+.cv-end {
+  margin: 0;
+  padding: 26px 0 36px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: #7a7a7a;
+}
+
+/* original-size (zoom) mode: natural width, horizontal scroll if the screen is narrower */
+.cv.cv-zoom .cv-scroll { overflow-x: auto; }
+.cv.cv-zoom .cv-pages {
+  width: max-content;
+  max-width: none;
+  margin: 0 auto;
+}
+.cv.cv-zoom .cv-pages img {
+  width: auto;
+  max-width: none;
+  height: auto;
+}
+
+/* ==========================================================================
    Responsive
    ========================================================================== */
 
@@ -1149,6 +1517,39 @@ button { font-family: inherit; }
   .masonry .tile { margin-bottom: 34px; }
   .masonry.c4.sm2 .tile { margin-bottom: 26px; }
 
+  .subgroups { gap: 12px; margin-top: 20px; }
+  .subgroup { padding: 13px 12px 14px; }
+  .subgroup-head { margin-bottom: 10px; }
+  .subgroup-title { font-size: 15.5px; }
+  .subgroup-title span { margin-left: 6px; font-size: 11.5px; }
+  .mini-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .mini-tile .tile-cap { padding-top: 6px; }
+  .mini-tile .tile-cap h3 { font-size: 12.5px; }
+
+  .career-card {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 14px 16px;
+  }
+  .career-card-label { margin: 0; }
+  .career-list li {
+    grid-template-columns: 1fr;
+    gap: 1px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .metric-line { margin-top: 16px; padding: 10px 13px; font-size: 12.5px; }
+  .metric-date { font-size: 11px; }
+
+  .ai-mark { font-size: 12.5px; gap: 5px 8px; }
+  .ai-mark-badge { padding: 2px 9px; font-size: 11.5px; }
+  .dh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .dh-tile .tile-cap { padding-top: 6px; }
+  .dh-tile .tile-cap .k { font-size: 9.5px; }
+  .dh-tile .tile-cap h3 { font-size: 12px; }
+
   .grid { gap: 32px 0; margin-top: 26px; }
   .grid-4,
   .grid-3 { grid-template-columns: 1fr; gap: 32px 0; }
@@ -1191,6 +1592,20 @@ button { font-family: inherit; }
   .lb-nav { width: 38px; height: 38px; font-size: 21px; }
   .lb-cap { padding: 12px 18px 18px; }
   .lb-d { font-size: 13.5px; }
+
+  .cv-bar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    min-height: 48px;
+    padding: 7px 10px;
+    gap: 4px 8px;
+  }
+  .cv-head { flex: 1 1 100%; }
+  .cv-k { display: none; }
+  .cv-t { font-size: 13.5px; }
+  .cv-count { margin-right: auto; font-size: 11.5px; letter-spacing: 0.06em; }
+  .cv-tools { gap: 4px; }
+  .cv-btn { padding: 7px 11px; font-size: 12px; }
 }
 
 @media (max-width: 380px) {
@@ -1206,7 +1621,7 @@ button { font-family: inherit; }
 }
 
 @media print {
-  .header, .filterbar, .index, .lb, .skip { display: none !important; }
+  .header, .filterbar, .index, .lb, .cv, .skip { display: none !important; }
   .hero { padding-top: 24px; }
   .tile-media { break-inside: avoid; }
 }
