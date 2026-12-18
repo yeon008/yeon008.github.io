@@ -8,10 +8,9 @@
   var secWebtoon = document.getElementById('webtoon');
   var secAI = document.getElementById('ai');
   var secYoutube = document.getElementById('youtube');
-  var secPublishing = document.getElementById('publishing');
   var secArt = document.getElementById('art');
   var secResume = document.getElementById('resume');
-  var workSections = [secWebtoon, secAI, secYoutube, secPublishing, secArt];
+  var workSections = [secWebtoon, secAI, secYoutube, secArt];
   var filterCount = document.getElementById('filterCount');
   var workTop = document.getElementById('work');
   var stickyHeader = document.querySelector('.header');
@@ -22,17 +21,13 @@
     webtoon: '#webtoon',
     ai: '#ai',
     youtube: '#youtube',
-    publishing: '#publishing',
     art: '#art',
     resume: '#resume'
   };
 
   var sectionAliases = {
     'youtube': 'youtube',
-    'youtube-channel': 'youtube',
-    'publishing': 'publishing',
-    'publish': 'publishing',
-    'book': 'publishing'
+    'youtube-channel': 'youtube'
   };
 
   /* Sticky header + tab bar height feeds scroll-padding, so a section never
@@ -79,7 +74,7 @@
         var count = 0;
         workSections.forEach(function (sec) {
           if (sec.hidden) return;
-          count += sec.querySelectorAll('.tile:not(.pub-logo), .linkcard, .works-list > li').length;
+          count += sec.querySelectorAll('.tile, .linkcard, .works-list > li').length;
         });
         filterCount.textContent = count + ' works';
       }

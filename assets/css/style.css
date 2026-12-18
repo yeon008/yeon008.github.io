@@ -967,41 +967,6 @@ button { font-family: inherit; }
 .feature .tile-cap p { font-size: 15.5px; }
 
 /* ==========================================================================
-   04 Publishing — imprint lockup (logo + company facts)
-   ========================================================================== */
-
-.pub {
-  display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-  gap: 24px 44px;
-  align-items: start;
-  margin-top: 28px;
-}
-.pub-logo { margin: 0; }
-.pub-logo .tile-media { background: #fdfcf9; }
-.pub-logo .tile-media img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  padding: 18px 18px 6px;
-}
-.pub-logo .tile-cap { padding-top: 12px; }
-.pub-logo .tile-cap h3 { font-size: 16px; }
-.pub-logo .tile-cap p { font-size: 13.5px; line-height: 1.65; }
-.pub-body { min-width: 0; }
-.nowrap { white-space: nowrap; }
-.pub-lead {
-  margin: 0 0 18px;
-  font-size: 16px;
-  line-height: 1.78;
-  letter-spacing: -0.005em;
-  color: var(--ink-3);
-  word-break: keep-all;
-}
-.pub-lead strong { color: var(--ink); font-weight: 700; }
-.pub-body .career-card { margin-top: 0; }
-
-/* ==========================================================================
    Archive (personal works — Naver Challenge link cards, 01 Webtoon)
    ========================================================================== */
 
@@ -1827,7 +1792,7 @@ body.cv-open { overflow: hidden; }
   .nav { display: none; }
   .nav-m { display: inline-flex; }
 
-  /* Tablet/mobile: tabs become a 3×2 icon grid so all six stay visible */
+  /* Tablet: five tabs in one row (icon + label fits at 768px) */
   .filter-label { display: none; }
   .filterbar-in {
     height: auto;
@@ -1840,7 +1805,7 @@ body.cv-open { overflow: hidden; }
     flex: 1 1 auto;
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 6px;
   }
   .chip { gap: 6px; padding: 8px 6px; font-size: 13px; border-radius: 12px; }
@@ -1857,9 +1822,6 @@ body.cv-open { overflow: hidden; }
   .linkcards { grid-template-columns: 1fr; }
 
   .dh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-  .pub { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .pub-logo { max-width: 340px; }
 }
 
 @media (max-width: 680px) {
@@ -1874,14 +1836,16 @@ body.cv-open { overflow: hidden; }
     gap: 6px;
     overflow: visible;
   }
+  /* Mobile: rows of 3 + 2 centred — five tabs stay visible without clipping */
   .chips {
     flex: 1 1 auto;
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 6px;
   }
-  .chip { gap: 5px; padding: 8px 4px; font-size: 12px; letter-spacing: -0.02em; border-radius: 12px; }
+  .chip { grid-column: span 2; gap: 5px; padding: 8px 4px; font-size: 12px; letter-spacing: -0.02em; border-radius: 12px; }
+  .chip:nth-child(4) { grid-column: 2 / span 2; }
   .chip .i { width: 14px; height: 14px; }
   .filter-count { display: none; }
   .sec { padding: 32px 0 4px; }
