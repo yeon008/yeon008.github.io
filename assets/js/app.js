@@ -42,6 +42,14 @@
     document.documentElement.style.scrollPaddingTop = h + 'px';
   }
 
+  /* Subtle elevation on the fixed header once the page moves */
+  function syncHeaderState() {
+    if (!stickyHeader) return;
+    stickyHeader.classList.toggle('is-stuck', window.scrollY > 6);
+  }
+  window.addEventListener('scroll', syncHeaderState, { passive: true });
+  syncHeaderState();
+
   /* ------------------------------------------------------------------
      Tabs — only the active section is shown (default: 01 Webtoon)
   ------------------------------------------------------------------ */
