@@ -12,10 +12,9 @@
   var workSections = [secWebtoon, secAI, secArt];
   var filterCount = document.getElementById('filterCount');
   var workTop = document.getElementById('work');
-  var currentFilter = 'all';
+  var currentFilter = 'webtoon';
 
   var sectionTargets = {
-    all: '#webtoon',
     webtoon: '#webtoon',
     ai: '#ai',
     art: '#art',
@@ -23,11 +22,11 @@
   };
 
   /* ------------------------------------------------------------------
-     Category filter
+     Tabs — only the active section is shown (default: 01 Webtoon)
   ------------------------------------------------------------------ */
   function applyFilter(filter, options) {
     options = options || {};
-    if (!sectionTargets[filter]) filter = 'all';
+    if (!sectionTargets[filter]) filter = 'webtoon';
     currentFilter = filter;
 
     chips.forEach(function (chip) {
@@ -36,10 +35,10 @@
 
     var isResume = filter === 'resume';
 
-    secResume.hidden = !(filter === 'all' || isResume);
+    secResume.hidden = !isResume;
 
     workSections.forEach(function (sec) {
-      var match = filter === 'all' || (!isResume && sec.getAttribute('data-sec') === filter);
+      var match = !isResume && sec.getAttribute('data-sec') === filter;
       sec.hidden = !match;
     });
 
@@ -90,15 +89,17 @@
     });
   });
 
-  /* Restore filter from URL hash, e.g. index.html#art */
-  function filterFromHash() {
+  /* Restore tab from URL hash, e.g. index.html#art — otherwise open 01 Webtoon */
+  function filterFromHash(useDefault) {
     var hash = (window.location.hash || '').replace('#', '');
-    if (hash === 'webtoon' || hash === 'ai' || hash === 'art' || hash === 'resume') {
+    if (sectionTargets[hash]) {
       applyFilter(hash);
+    } else if (useDefault) {
+      applyFilter('webtoon');
     }
   }
-  filterFromHash();
-  window.addEventListener('hashchange', filterFromHash);
+  filterFromHash(true);
+  window.addEventListener('hashchange', function () { filterFromHash(false); });
 
   /* ------------------------------------------------------------------
      Lightbox

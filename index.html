@@ -36,10 +36,10 @@
       <span class="brand-sub">PORTFOLIO</span>
     </a>
     <nav class="nav" aria-label="주요 섹션">
-      <a href="#work" data-goto="all">Work</a>
-      <a href="#ai" data-goto="ai">AI Content</a>
-      <a href="#art" data-goto="art">Minhwa &amp; Art</a>
-      <a href="#resume" data-goto="resume">Resume</a>
+      <a href="#webtoon" data-goto="webtoon">웹툰 · PD</a>
+      <a href="#ai" data-goto="ai">AI · 유튜브</a>
+      <a href="#art" data-goto="art">민화 · 공예</a>
+      <a href="#resume" data-goto="resume">이력</a>
     </nav>
     <a class="nav-m" href="#resume" data-goto="resume">이력 ↓</a>
   </div>
@@ -59,16 +59,16 @@
           직접 기획·제작·운영하고, 2027년에는 어머니와의 모녀 2인전 《이어 그린 마음》을 준비하고 있습니다.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-solid" href="#work" data-goto="all">작품 보기</a>
+          <a class="btn btn-solid" href="#webtoon" data-goto="webtoon">작품 보기</a>
           <a class="btn" href="#resume" data-goto="resume">이력 보기</a>
           <a class="hero-mail" href="mailto:ahreum008@gmail.com">ahreum008@gmail.com</a>
         </div>
       </div>
       <figure class="hero-figure">
-        <img src="assets/minhwa/sunmoon.jpg" width="1200" height="1697" alt="민화 《이어 그린 마음》 일월오봉도 — 해와 달, 다섯 봉우리와 소나무, 파도를 디지털 민화로 재해석한 작품" fetchpriority="high" decoding="async">
+        <img src="assets/webtoon/hero-conti.jpg" width="1000" height="1414" alt="로맨스판타지 웹툰 《후회는 필요 없습니다》 8화 콘티 — 보랏빛으로 번지는 붉은 약병 컷" fetchpriority="high" decoding="async">
         <figcaption>
-          <span>《이어 그린 마음》 — 일월오봉도</span>
-          <span>2027 마포갤러리</span>
+          <span>《후회는 필요 없습니다》 8화 콘티</span>
+          <span>웹툰 콘티 · 2026</span>
         </figcaption>
       </figure>
     </div>
@@ -104,15 +104,14 @@
   <div id="work">
     <div class="filterbar" role="region" aria-label="카테고리 필터">
       <div class="filterbar-in">
-        <span class="filter-label">FILTER</span>
-        <div class="chips" role="group" aria-label="카테고리">
-          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="chip" data-filter="webtoon" aria-pressed="false">Webtoon &amp; PD</button>
-          <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI Content</button>
-          <button type="button" class="chip" data-filter="art" aria-pressed="false">Minhwa &amp; Art</button>
-          <button type="button" class="chip" data-filter="resume" aria-pressed="false">Resume</button>
+        <span class="filter-label">TAB</span>
+        <div class="chips" role="group" aria-label="포트폴리오 탭">
+          <button type="button" class="chip" data-filter="webtoon" aria-pressed="true">01 웹툰 · PD</button>
+          <button type="button" class="chip" data-filter="ai" aria-pressed="false">02 AI · 유튜브</button>
+          <button type="button" class="chip" data-filter="art" aria-pressed="false">03 민화 · 공예</button>
+          <button type="button" class="chip" data-filter="resume" aria-pressed="false">04 이력</button>
         </div>
-        <span class="filter-count" id="filterCount" aria-live="polite">40 works</span>
+        <span class="filter-count" id="filterCount" aria-live="polite">12 works</span>
       </div>
     </div>
 
@@ -313,7 +312,7 @@
     </section>
 
     <!-- ================= 02 AI CONTENT ================= -->
-    <section class="sec" id="ai" data-sec="ai" aria-labelledby="h-ai">
+    <section class="sec" id="ai" data-sec="ai" aria-labelledby="h-ai" hidden>
       <div class="wrap">
         <header class="sec-head">
           <p class="sec-num">02 — AI Content</p>
@@ -527,7 +526,7 @@
     </section>
 
     <!-- ================= 03 MINHWA, ILLUSTRATION & CRAFT ================= -->
-    <section class="sec" id="art" data-sec="art" aria-labelledby="h-art">
+    <section class="sec" id="art" data-sec="art" aria-labelledby="h-art" hidden>
       <div class="wrap">
         <header class="sec-head">
           <p class="sec-num">03 — Minhwa, Illustration &amp; Craft</p>
@@ -769,7 +768,7 @@
     </section>
 
     <!-- ================= 04 RESUME ================= -->
-    <section class="sec resume" id="resume" data-sec="resume" aria-labelledby="h-resume">
+    <section class="sec resume" id="resume" data-sec="resume" aria-labelledby="h-resume" hidden>
       <div class="wrap">
         <header class="sec-head">
           <p class="sec-num">04 — Resume</p>

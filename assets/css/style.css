@@ -1496,8 +1496,9 @@ body.cv-open { overflow: hidden; }
 
   :root { --filter-h: 54px; }
   .filter-label { display: none; }
-  .filterbar-in { gap: 8px; }
-  .chip { padding: 8px 14px; font-size: 13px; }
+  .filterbar-in { gap: 6px; padding: 0 12px; }
+  .chips { gap: 5px; }
+  .chip { padding: 7px 9px; font-size: 12px; letter-spacing: -0.02em; }
   .filter-count { display: none; }
 
   .sec { padding: 56px 0 4px; }
