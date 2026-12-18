@@ -1827,6 +1827,26 @@ body.cv-open { overflow: hidden; }
   .nav { display: none; }
   .nav-m { display: inline-flex; }
 
+  /* Tablet/mobile: tabs become a 3×2 icon grid so all six stay visible */
+  .filter-label { display: none; }
+  .filterbar-in {
+    height: auto;
+    min-height: 0;
+    padding: 8px 12px;
+    gap: 6px;
+    overflow: visible;
+  }
+  .chips {
+    flex: 1 1 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .chip { gap: 6px; padding: 8px 6px; font-size: 13px; border-radius: 12px; }
+  .chip .i { width: 15px; height: 15px; }
+  .filter-count { display: none; }
+
   .hero { padding: calc(var(--header-h) + 36px) 0 56px; }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero-figure { max-width: 440px; }
