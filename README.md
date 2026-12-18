@@ -14,6 +14,7 @@ portfolio_site/
     ├── js/app.js                 # 카테고리 필터 · 라이트박스 · 이동 처리
     ├── fonts/                    # 본문 Pretendard 슬라이스(pretendard/) + 제목용 Noto Serif CJK KR Regular·SemiBold 서브셋(OFL) + 라이선스
     ├── favicon.svg
+    ├── og-image.jpg              # 링크 미리보기 썸네일 1200×630 (og:image · twitter:image)
     ├── minhwa/                   # 《이어 그린 마음》 4종 (1200px JPG)
     ├── webtoon/                  # 웹툰 콘티·선화·후보정·창작웹툰·SNS광고·캐릭터 디자인 (PDF 보드 크롭)
     ├── sketch/                   # (주)코스모스튜디오 3D 웹툰 소재 스케치 9장
@@ -21,7 +22,6 @@ portfolio_site/
     ├── ai/                       # 크랙 호스트 4인 + 유튜브 썸네일
     ├── art/                      # 울산큰애기 공모전 장려상 수상작
     ├── craft/                    # 감정선 프로젝트 클래스 샘플 4장
-    ├── emoji/                    # 둥실이 · 콩나물씨 대표 3종 시안 (360×360 PNG)
     └── resume/                   # 이력서 PDF (2026.12.18)
 ```
 
