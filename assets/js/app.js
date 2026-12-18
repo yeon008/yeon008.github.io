@@ -283,7 +283,8 @@
     cvScroll.scrollTop = 0;
     cvScroll.scrollLeft = 0;
     updateCvCount();
-    try { cvClose.focus({ preventScroll: true }); } catch (e) { cvClose.focus(); }
+    // focus the scroll area so PageDown / arrow keys scroll the strip right away
+    try { cvScroll.focus({ preventScroll: true }); } catch (e) { cvScroll.focus(); }
   }
 
   function closeConti() {
