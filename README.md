@@ -16,8 +16,8 @@ portfolio_site/
     ├── favicon.svg
     ├── og-image.jpg              # 링크 미리보기 썸네일 1200×630 (og:image · twitter:image)
     ├── minhwa/                   # 《이어 그린 마음》 4종 (1200px JPG)
-    ├── webtoon/                  # 웹툰 콘티·선화·후보정·창작웹툰·SNS광고·캐릭터 디자인 (PDF 보드 크롭)
-    ├── sketch/                   # (주)코스모스튜디오 3D 웹툰 소재 스케치 9장
+    ├── webtoon/                  # 웹툰 콘티·선화 캐릭터 시트 (PDF 보드 크롭)
+    ├── sketch/                   # (주)코스모스튜디오 3D 웹툰 소재 스케치 10장
     ├── commission/               # 커미션 흑백 선화/톤 8장 (@carmine_CCC, 크롭 없음)
     ├── ai/                       # 크랙 호스트 4인 + 유튜브 썸네일
     ├── art/                      # 울산큰애기 공모전 장려상 수상작
