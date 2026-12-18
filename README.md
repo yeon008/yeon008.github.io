@@ -1,0 +1,52 @@
+# 정연정 포트폴리오 웹사이트 (1차 시안)
+
+화이트 갤러리 톤의 원페이지 포트폴리오. 빌드 도구 없이 정적 호스팅에 그대로 올리면 동작합니다.
+
+## 구성
+
+```
+portfolio_site/
+├── index.html                    # 전체 페이지 (단일 문서)
+├── README.md
+└── assets/
+    ├── css/style.css             # 스타일 (타이포그래픽·반응형·라이트박스·필터)
+    ├── css/pretendard.css        # Pretendard v1.3.9 Variable Dynamic Subset @font-face (로컬 자체 호스팅)
+    ├── js/app.js                 # 카테고리 필터 · 라이트박스 · 이동 처리
+    ├── fonts/                    # 본문 Pretendard 슬라이스(pretendard/) + 제목용 Noto Serif CJK KR Regular·SemiBold 서브셋(OFL) + 라이선스
+    ├── favicon.svg
+    ├── minhwa/                   # 《이어 그린 마음》 4종 (1200px JPG)
+    ├── webtoon/                  # 웹툰 콘티·선화·후보정·창작웹툰·SNS광고·캐릭터 디자인 (PDF 보드 크롭)
+    ├── sketch/                   # (주)코스모스튜디오 3D 웹툰 소재 스케치 9장
+    ├── commission/               # 커미션 흑백 선화/톤 8장 (@carmine_CCC, 크롭 없음)
+    ├── ai/                       # 크랙 호스트 4인 + 유튜브 썸네일
+    ├── art/                      # 울산큰애기 공모전 장려상 수상작
+    ├── craft/                    # 감정선 프로젝트 클래스 샘플 4장
+    ├── emoji/                    # 둥실이 · 콩나물씨 대표 3종 시안 (360×360 PNG)
+    └── resume/                   # 이력서 PDF (2026.12.18)
+```
+
+## 미리보기
+
+```bash
+cd work/portfolio_site
+python3 -m http.server 8000
+# http://localhost:8000/index.html
+```
+
+## 배포
+
+폴더 전체를 GitHub Pages · Netlify Drop · Cloudflare Pages 등 정적 호스팅에 올리면 됩니다.
+외부 의존성(CDN·폰트 요청) 없이 로컬 파일로만 동작합니다.
+
+## 타이포그래피
+
+- 본문·UI·설명·이력: **Pretendard Variable** v1.3.9 다이나믹 서브셋을 `assets/fonts/pretendard/`에 자체 호스팅(외부 CDN 요청 없음). 로드 실패 시 `-apple-system → Apple SD Gothic Neo → Noto Sans KR → Noto Sans CJK KR → Malgun Gothic` 폴백.
+- 대제목(Hero 이름·섹션 H2·그룹 H3·채널 카드 제목): **Noto Serif CJK KR SemiBold**(600, OFL) 서브셋 `PortfolioSerif-SemiBold.woff2`. 폴백 `Noto Serif KR → Noto Serif CJK KR → Nanum Myeongjo → AppleMyungjo → Batang`.
+- 본문 기준: 16px / 행간 1.7 / `#1F1F1F`, 보조 설명 `#555555`, 메타 `#6E6E6E`, 포인트 골드 `#8F6B2C`(흰 배경 4.9:1).
+
+## 동작 메모
+
+- 상단 고정 헤더 + 스티키 필터 바: `All / Webtoon & PD / AI Content / Minhwa & Art / Resume`
+- 작품 이미지 클릭 시 라이트박스(이전·다음, 키보드 ←/→/Esc, 모바일 좌우 스와이프)
+- URL 해시로 바로 열기: `#webtoon`, `#ai`, `#art`, `#resume` (해당 필터가 적용됨)
+- 01 웹툰 섹션 하단 `개인작 아카이브 (백석대)`: 네이버웹툰 도전만화 《악녀는 사람을 구하면 안 되나요?》(titleId=823699) · 《바다로 가는 길》(titleId=823710) 필 링크 (`target="_blank" rel="noopener"`)

@@ -1,0 +1,250 @@
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Elements
+  ------------------------------------------------------------------ */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var secWebtoon = document.getElementById('webtoon');
+  var secAI = document.getElementById('ai');
+  var secArt = document.getElementById('art');
+  var secResume = document.getElementById('resume');
+  var workSections = [secWebtoon, secAI, secArt];
+  var filterCount = document.getElementById('filterCount');
+  var workTop = document.getElementById('work');
+  var currentFilter = 'all';
+
+  var sectionTargets = {
+    all: '#webtoon',
+    webtoon: '#webtoon',
+    ai: '#ai',
+    art: '#art',
+    resume: '#resume'
+  };
+
+  /* ------------------------------------------------------------------
+     Category filter
+  ------------------------------------------------------------------ */
+  function applyFilter(filter, options) {
+    options = options || {};
+    if (!sectionTargets[filter]) filter = 'all';
+    currentFilter = filter;
+
+    chips.forEach(function (chip) {
+      chip.setAttribute('aria-pressed', chip.getAttribute('data-filter') === filter ? 'true' : 'false');
+    });
+
+    var isResume = filter === 'resume';
+
+    secResume.hidden = !(filter === 'all' || isResume);
+
+    workSections.forEach(function (sec) {
+      var match = filter === 'all' || (!isResume && sec.getAttribute('data-sec') === filter);
+      sec.hidden = !match;
+    });
+
+    if (filterCount) {
+      if (isResume) {
+        filterCount.textContent = 'Resume';
+      } else {
+        var count = 0;
+        workSections.forEach(function (sec) {
+          if (!sec.hidden) count += sec.querySelectorAll('.tile').length;
+        });
+        filterCount.textContent = count + ' works';
+      }
+    }
+
+    if (options.scrollTo) {
+      var target = document.querySelector(typeof options.scrollTo === 'string' ? options.scrollTo : sectionTargets[filter]);
+      if (target) {
+        // wait a frame so hidden sections settle before measuring
+        window.requestAnimationFrame(function () {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      applyFilter(chip.getAttribute('data-filter'), { scrollTo: sectionTargets[chip.getAttribute('data-filter')] });
+    });
+  });
+
+  /* Header nav / index / hero buttons: switch filter and scroll */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function (el) {
+    el.addEventListener('click', function (event) {
+      var go = el.getAttribute('data-goto');
+      if (!sectionTargets[go]) return;
+      event.preventDefault();
+      applyFilter(go, { scrollTo: sectionTargets[go] });
+    });
+  });
+
+  /* Brand link -> top */
+  Array.prototype.forEach.call(document.querySelectorAll('.brand'), function (el) {
+    el.addEventListener('click', function (event) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  /* Restore filter from URL hash, e.g. index.html#art */
+  function filterFromHash() {
+    var hash = (window.location.hash || '').replace('#', '');
+    if (hash === 'webtoon' || hash === 'ai' || hash === 'art' || hash === 'resume') {
+      applyFilter(hash);
+    }
+  }
+  filterFromHash();
+  window.addEventListener('hashchange', filterFromHash);
+
+  /* ------------------------------------------------------------------
+     Lightbox
+  ------------------------------------------------------------------ */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbK = document.getElementById('lbK');
+  var lbT = document.getElementById('lbT');
+  var lbD = document.getElementById('lbD');
+  var lbCount = document.getElementById('lbCount');
+  var lbClose = document.getElementById('lbClose');
+  var lbPrev = document.getElementById('lbPrev');
+  var lbNext = document.getElementById('lbNext');
+  var lbBody = document.getElementById('lbBody');
+  var lbCap = document.getElementById('lbCap');
+
+  var lbList = [];
+  var lbIndex = 0;
+  var lastFocus = null;
+
+  function visibleTiles() {
+    return Array.prototype.filter.call(document.querySelectorAll('.tile'), function (tile) {
+      return !tile.closest('[hidden]');
+    });
+  }
+
+  function tileData(tile) {
+    var img = tile.querySelector('img');
+    var k = tile.querySelector('.tile-cap .k');
+    var h = tile.querySelector('.tile-cap h3');
+    var p = tile.querySelector('.tile-cap p');
+    return {
+      src: img.getAttribute('src'),
+      alt: img.getAttribute('alt') || '',
+      k: k ? k.textContent.trim() : '',
+      t: h ? h.textContent.trim() : '',
+      d: p ? p.textContent.trim() : ''
+    };
+  }
+
+  function renderLightbox() {
+    if (!lbList.length) return;
+    var data = tileData(lbList[lbIndex]);
+    lbImg.setAttribute('src', data.src);
+    lbImg.setAttribute('alt', data.alt);
+    lbK.textContent = data.k;
+    lbT.textContent = data.t;
+    lbD.textContent = data.d;
+    lbD.hidden = !data.d;
+    lbCount.textContent = (lbIndex + 1) + ' / ' + lbList.length;
+
+    var multi = lbList.length > 1;
+    lbPrev.hidden = !multi;
+    lbNext.hidden = !multi;
+
+    // Preload neighbouring images
+    if (multi) {
+      [-1, 1].forEach(function (offset) {
+        var neighbour = lbList[(lbIndex + offset + lbList.length) % lbList.length];
+        var img = neighbour.querySelector('img');
+        if (img) {
+          var pre = new Image();
+          pre.src = img.getAttribute('src');
+        }
+      });
+    }
+  }
+
+  function openLightbox(tile) {
+    lbList = visibleTiles();
+    lbIndex = lbList.indexOf(tile);
+    if (lbIndex < 0) lbIndex = 0;
+    lastFocus = document.activeElement;
+    renderLightbox();
+    lb.hidden = false;
+    document.body.classList.add('lb-open');
+    try { lbClose.focus({ preventScroll: true }); } catch (e) { lbClose.focus(); }
+  }
+
+  function closeLightbox() {
+    if (lb.hidden) return;
+    lb.hidden = true;
+    document.body.classList.remove('lb-open');
+    lbImg.setAttribute('src', '');
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+    }
+  }
+
+  function stepLightbox(delta) {
+    if (!lbList.length || lb.hidden) return;
+    lbIndex = (lbIndex + delta + lbList.length) % lbList.length;
+    renderLightbox();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tile-media'), function (btn) {
+    btn.addEventListener('click', function () {
+      openLightbox(btn.closest('.tile'));
+    });
+  });
+
+  lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', function () { stepLightbox(-1); });
+  lbNext.addEventListener('click', function () { stepLightbox(1); });
+
+  // Click on the dark backdrop (not the image / captions / buttons) closes
+  lb.addEventListener('click', function (event) {
+    if (event.target === lb || event.target === lbBody) closeLightbox();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (lb.hidden) return;
+    if (event.key === 'Escape') { event.preventDefault(); closeLightbox(); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); stepLightbox(-1); }
+    else if (event.key === 'ArrowRight') { event.preventDefault(); stepLightbox(1); }
+  });
+
+  // Touch swipe on mobile
+  var touchX = null;
+  var touchY = null;
+  lbBody.addEventListener('touchstart', function (event) {
+    if (event.touches.length === 1) {
+      touchX = event.touches[0].clientX;
+      touchY = event.touches[0].clientY;
+    }
+  }, { passive: true });
+  lbBody.addEventListener('touchend', function (event) {
+    if (touchX === null) return;
+    var t = event.changedTouches[0];
+    var dx = t.clientX - touchX;
+    var dy = t.clientY - touchY;
+    touchX = null;
+    touchY = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      stepLightbox(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  /* Expose minimal hooks for inspection (harmless in production) */
+  window.__portfolio = {
+    applyFilter: applyFilter,
+    openLightboxByIndex: function (i) {
+      var tiles = visibleTiles();
+      if (tiles[i]) openLightbox(tiles[i]);
+    },
+    closeLightbox: closeLightbox,
+    currentFilter: function () { return currentFilter; }
+  };
+})();
