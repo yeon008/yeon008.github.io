@@ -107,7 +107,7 @@ button { font-family: inherit; }
   font-weight: 600;
 }
 
-.star { color: var(--accent); margin-right: 6px; }
+.star { color: var(--accent); margin-right: 1px; }
 
 /* keep short tokens such as “(주)코스모스튜디오” from splitting across lines */
 .nb { white-space: nowrap; }
@@ -241,12 +241,18 @@ button { font-family: inherit; }
 
 .eyebrow {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 9px;
+  row-gap: 2px;
   font-size: 12px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--muted);
   font-weight: 600;
 }
+.eyebrow-range { color: var(--accent); letter-spacing: 0.22em; }
 
 .hero h1 {
   margin: 20px 0 0;
@@ -282,6 +288,7 @@ button { font-family: inherit; }
   letter-spacing: -0.01em;
   color: var(--ink-3);
   word-break: keep-all;
+  text-wrap: pretty;
 }
 
 .hero-actions {
@@ -425,6 +432,7 @@ button { font-family: inherit; }
   letter-spacing: -0.02em;
   color: var(--ink);
   word-break: keep-all;
+  text-wrap: balance;
 }
 
 .sec-desc {
@@ -435,6 +443,7 @@ button { font-family: inherit; }
   letter-spacing: -0.01em;
   color: var(--ink-3);
   word-break: keep-all;
+  text-wrap: pretty;
 }
 
 .sec-brief {
@@ -447,7 +456,7 @@ button { font-family: inherit; }
   word-break: keep-all;
 }
 .sec-brief strong { color: var(--ink); font-weight: 700; }
-.sec-brief .sep { color: var(--muted); margin: 0 3px; }
+.sec-brief .sep { color: var(--muted); margin: 0; }
 
 .group-head {
   display: flex;
@@ -471,6 +480,7 @@ button { font-family: inherit; }
   letter-spacing: -0.015em;
   color: var(--ink);
   word-break: keep-all;
+  text-wrap: balance;
 }
 
 .group-meta {
@@ -488,6 +498,7 @@ button { font-family: inherit; }
   letter-spacing: -0.01em;
   color: var(--ink-3);
   word-break: keep-all;
+  text-wrap: pretty;
 }
 
 .subhead {
@@ -984,6 +995,8 @@ button { font-family: inherit; }
   padding: 15px 0;
   border-bottom: 1px solid var(--line-2);
 }
+/* 홀수 목록의 마지막 한 줄은 두 칸을 다 쓰고 밑줄을 꽉 채운다 */
+.works-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .works-list strong {
   font-weight: 600;
   font-size: 16px;
@@ -1473,10 +1486,13 @@ body.cv-open { overflow: hidden; }
   .hero { padding: calc(var(--header-h) + 36px) 0 56px; }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero-figure { max-width: 440px; }
+  .hero-figure figcaption { flex-direction: column; gap: 2px; }
 
   .resume-grid { grid-template-columns: 1fr; gap: 8px; }
 
   .linkcards { grid-template-columns: 1fr; }
+
+  .dh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   .pub { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .pub-logo { max-width: 340px; }
