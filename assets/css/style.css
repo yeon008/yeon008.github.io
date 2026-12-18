@@ -759,6 +759,36 @@ button { font-family: inherit; }
   word-break: keep-all;
 }
 .works-list span { font-size: 13.5px; color: var(--muted); letter-spacing: 0; }
+.works-list a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+.works-list a:hover { border-color: var(--ink); }
+.works-list .go {
+  margin-left: 4px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+/* 섹션 안 외부 링크 묶음 (크랙 둘러보기) */
+.group-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+}
+.group-actions-note { font-size: 13px; color: var(--muted); letter-spacing: 0; }
+
+/* 타일 캐타션 안 링크 (크랙에서 보기) */
+.tile-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.tile-link:hover { border-bottom-color: var(--accent); }
 
 /* ==========================================================================
    Link cards (YouTube channels)
