@@ -189,7 +189,7 @@ button { font-family: inherit; }
   font-weight: 600;
 }
 
-.nav { display: flex; gap: 30px; }
+.nav { display: flex; gap: 26px; }
 .nav a {
   position: relative;
   padding: 8px 0;
@@ -858,6 +858,41 @@ button { font-family: inherit; }
 .feature .tile-cap p { font-size: 15.5px; }
 
 /* ==========================================================================
+   04 Publishing — imprint lockup (logo + company facts)
+   ========================================================================== */
+
+.pub {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 24px 44px;
+  align-items: start;
+  margin-top: 28px;
+}
+.pub-logo { margin: 0; }
+.pub-logo .tile-media { background: #fdfcf9; }
+.pub-logo .tile-media img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  padding: 18px 18px 6px;
+}
+.pub-logo .tile-cap { padding-top: 12px; }
+.pub-logo .tile-cap h3 { font-size: 16px; }
+.pub-logo .tile-cap p { font-size: 13.5px; line-height: 1.65; }
+.pub-body { min-width: 0; }
+.nowrap { white-space: nowrap; }
+.pub-lead {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.78;
+  letter-spacing: -0.005em;
+  color: var(--ink-3);
+  word-break: keep-all;
+}
+.pub-lead strong { color: var(--ink); font-weight: 700; }
+.pub-body .career-card { margin-top: 0; }
+
+/* ==========================================================================
    Archive (personal works link pills — 01 Webtoon)
    ========================================================================== */
 
@@ -1442,6 +1477,9 @@ body.cv-open { overflow: hidden; }
   .resume-grid { grid-template-columns: 1fr; gap: 8px; }
 
   .linkcards { grid-template-columns: 1fr; }
+
+  .pub { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .pub-logo { max-width: 340px; }
 }
 
 @media (max-width: 680px) {
@@ -1449,11 +1487,16 @@ body.cv-open { overflow: hidden; }
 
   :root { --filter-h: 54px; }
   .filter-label { display: none; }
-  .filterbar-in { gap: 6px; padding: 0 12px; }
-  .chips { gap: 5px; }
-  .chip { padding: 7px 9px; font-size: 12px; letter-spacing: -0.02em; }
+  .filterbar-in {
+    height: auto;
+    min-height: 0;
+    padding: 8px 12px;
+    gap: 6px;
+    overflow: visible;
+  }
+  .chips { flex: 1 1 auto; width: 100%; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .chip { padding: 7px 11px; font-size: 12px; letter-spacing: -0.02em; }
   .filter-count { display: none; }
-
   .sec { padding: 32px 0 4px; }
   .sec-head { padding-bottom: 18px; }
   .sec-desc { font-size: 16px; line-height: 1.72; }

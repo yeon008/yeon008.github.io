@@ -7,25 +7,47 @@
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var secWebtoon = document.getElementById('webtoon');
   var secAI = document.getElementById('ai');
+  var secYoutube = document.getElementById('youtube');
+  var secPublishing = document.getElementById('publishing');
   var secArt = document.getElementById('art');
   var secResume = document.getElementById('resume');
-  var workSections = [secWebtoon, secAI, secArt];
+  var workSections = [secWebtoon, secAI, secYoutube, secPublishing, secArt];
   var filterCount = document.getElementById('filterCount');
   var workTop = document.getElementById('work');
+  var stickyHeader = document.querySelector('.header');
+  var stickyBar = document.querySelector('.filterbar');
   var currentFilter = 'webtoon';
 
   var sectionTargets = {
     webtoon: '#webtoon',
     ai: '#ai',
+    youtube: '#youtube',
+    publishing: '#publishing',
     art: '#art',
     resume: '#resume'
   };
+
+  var sectionAliases = {
+    'youtube': 'youtube',
+    'youtube-channel': 'youtube',
+    'publishing': 'publishing',
+    'publish': 'publishing',
+    'book': 'publishing'
+  };
+
+  /* Sticky header + tab bar height feeds scroll-padding, so a section never
+     lands under the bar (the bar wraps to two rows on small phones). */
+  function syncStickyOffset() {
+    var h = (stickyHeader ? stickyHeader.offsetHeight : 0) + (stickyBar ? stickyBar.offsetHeight : 0);
+    document.documentElement.style.scrollPaddingTop = h + 'px';
+  }
 
   /* ------------------------------------------------------------------
      Tabs — only the active section is shown (default: 01 Webtoon)
   ------------------------------------------------------------------ */
   function applyFilter(filter, options) {
     options = options || {};
+    if (sectionAliases[filter]) filter = sectionAliases[filter];
     if (!sectionTargets[filter]) filter = 'webtoon';
     currentFilter = filter;
 
@@ -48,7 +70,8 @@
       } else {
         var count = 0;
         workSections.forEach(function (sec) {
-          if (!sec.hidden) count += sec.querySelectorAll('.tile').length;
+          if (sec.hidden) return;
+          count += sec.querySelectorAll('.tile:not(.pub-logo), .linkcard, .works-list > li').length;
         });
         filterCount.textContent = count + ' works';
       }
@@ -57,6 +80,7 @@
     if (options.scrollTo) {
       var target = document.querySelector(typeof options.scrollTo === 'string' ? options.scrollTo : sectionTargets[filter]);
       if (target) {
+        syncStickyOffset();
         // wait a frame so hidden sections settle before measuring
         window.requestAnimationFrame(function () {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -70,6 +94,12 @@
       applyFilter(chip.getAttribute('data-filter'), { scrollTo: sectionTargets[chip.getAttribute('data-filter')] });
     });
   });
+
+  syncStickyOffset();
+  window.addEventListener('resize', syncStickyOffset);
+  if (window.ResizeObserver && stickyBar) {
+    try { new ResizeObserver(syncStickyOffset).observe(stickyBar); } catch (e) {}
+  }
 
   /* Header nav / index / hero buttons: switch filter and scroll */
   Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function (el) {
@@ -91,7 +121,8 @@
 
   /* Restore tab from URL hash, e.g. index.html#art — otherwise open 01 Webtoon */
   function filterFromHash(useDefault) {
-    var hash = (window.location.hash || '').replace('#', '');
+    var hash = decodeURIComponent((window.location.hash || '').replace('#', '')).trim();
+    if (sectionAliases[hash]) hash = sectionAliases[hash];
     if (sectionTargets[hash]) {
       applyFilter(hash);
     } else if (useDefault) {
